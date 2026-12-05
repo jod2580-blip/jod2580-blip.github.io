@@ -1,4 +1,4 @@
-const CACHE='l3-v1';
+const CACHE='l3-v2';
 const SHELL=['./train.html','./l3map.js','./manifest.json','./icon/icon-192.png','./icon/icon-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
