@@ -97,6 +97,7 @@
         <select id="ban"><option>갑반</option><option>을반</option><option selected>병반</option></select></div>
       <div class="full"><label class="f">장소 (깊이순: 설비 &gt; 상세 &gt; 세부)</label>
         <input id="place" placeholder="예: 에스컬레이터 &gt; 에스컬레이터#5 &gt; 초입"></div>
+      <div><label class="f">관계열차</label><input id="train" placeholder="예: 3225편성"></div>
       <div><label class="f">사고유형</label>
         <input id="type" list="types" placeholder="끼임 / 넘어짐 / 승객난동…">
         <datalist id="types"><option>끼임</option><option>넘어짐</option><option>승객난동</option><option>추락</option><option>부정승차</option><option>설비고장</option></datalist></div>
@@ -110,7 +111,7 @@
   </div>
 
   <div class="box">
-    <h2>2) 대응 정보</h2>
+    <h2>2) 사고 대응 정보</h2>
     <div class="grid">
       <div><label class="f">긴급신고</label>
         <select id="emg"><option>없음</option><option>119</option><option>112</option><option>112·119</option></select></div>
@@ -131,7 +132,7 @@
   </div>
 
   <div class="box timeline">
-    <h2>3) 조치사항 (시간순)</h2>
+    <h2>3) 시간대별 조치내용</h2>
     <div id="rows"></div>
     <div class="bar"><button class="ghost" id="add">+ 시간 추가</button></div>
   </div>
@@ -202,6 +203,7 @@ function collect(){
     type: ($("type").value || "").trim() || "미기재",
     c1: ($("cause1").value || "").trim() || "미확인",
     c2: ($("cause2").value || "").trim(),
+    train: ($("train").value || "").trim() || "미기재",
     who: $("who").value, emg: $("emg").value,
     unit: $("unit").value.trim() || "해당없음",
     basis: $("basis").value, dest: $("dest").value.trim() || "미기재",
@@ -233,6 +235,7 @@ function toMarkdown(s){
   L.push(`| 근무조(반) | ${s.ban} |`);
   L.push(`| 장소 | 3호선 > ${s.stn} > ${s.place || "미기재"} |`);
   L.push(`| 사고유형 | ${s.type} |`);
+  L.push(`| 관계열차 | ${s.train} |`);
   L.push(`| 사고원인 | ${s.c1}${s.c2 ? " > " + s.c2 : ""} |`);
   L.push(`| 음주상태 | ${s.drink} |`, `| 사고자 | ${s.who} |`, `| 긴급신고 | ${s.emg} |`);
   L.push(`| 출동소속(명) | ${s.unit} |`, `| 최종목적지 | ${s.dest} |`, `| 동반인 | ${s.with} |`);
@@ -280,6 +283,7 @@ function toHtml(s){
     ${kv("근무조(반)", s.ban)}
     ${kv("장소", `3호선 > ${s.stn} > ${s.place || "미기재"}`)}
     ${kv("사고유형", s.type)}
+    ${kv("관계열차", s.train)}
     ${kv("사고원인", `${s.c1}${s.c2 ? " > " + s.c2 : ""}`)}
     ${kv("사고자", s.who)}
     ${kv("긴급신고", s.emg)}
