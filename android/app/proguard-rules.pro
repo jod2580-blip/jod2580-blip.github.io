@@ -1,0 +1,1 @@
+-keep class com.jod2580.l3.** { *; }
