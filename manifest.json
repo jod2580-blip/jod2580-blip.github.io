@@ -1,0 +1,17 @@
+{
+  "name": "대구 3호선 열차 위치",
+  "short_name": "3호선 열차",
+  "description": "대구도시철도 3호선 열차 위치(시각표 기반 추정)와 역 정보",
+  "start_url": "./train.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7fb",
+  "theme_color": "#12395e",
+  "lang": "ko",
+  "icons": [
+    {"src": "icon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

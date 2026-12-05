@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12395e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="3호선 열차">
+<link rel="apple-touch-icon" href="icon/icon-192.png">
 <title>대구 3호선 열차 위치</title>
 <style>
  :root{--up:#2b7de9;--down:#1fa463}
@@ -24,4 +30,5 @@
  <div class="foot">시각표(공공데이터) 기반 <b>추정</b> 위치 · 실제 지연·임시운행 미반영 · 1초마다 자동 갱신</div>
 </div>
 <script src="l3map.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
 </body></html>
