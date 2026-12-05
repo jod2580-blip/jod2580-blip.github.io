@@ -30,5 +30,5 @@
  <div class="foot">시각표(공공데이터) 기반 <b>추정</b> 위치 · 실제 지연·임시운행 미반영 · 1초마다 자동 갱신</div>
 </div>
 <script src="l3map.js"></script>
-<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{})}</script>
 </body></html>
