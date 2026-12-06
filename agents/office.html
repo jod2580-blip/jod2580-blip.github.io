@@ -50,7 +50,7 @@ footer{text-align:center;font-size:10.5px;color:#94a5ba;padding:6px 0 10px}
 </style></head>
 <body>
 <header>
-  <div><h1>두리 사무실</h1><div class="sub" id="gen">불러오는 중…</div></div>
+  <div><h1>두리 사무실</h1><div class="sub"><span id="gen">불러오는 중…</span> · <span id="cd">–</span> · 화면 <span id="clock2">–</span></div></div>
   <div class="chips" id="chips"></div>
   <button id="demo" style="border:1px solid #dbe4ee;background:#fff;border-radius:999px;padding:5px 11px;font-size:11.5px;color:#41536a;cursor:pointer">데모</button>
 </header>
@@ -138,7 +138,19 @@ async function tick(){
   try{ const r=await fetch("status.json?ts="+Date.now(),{cache:"no-store"}); render(await r.json()); }
   catch(e){ document.getElementById("gen").textContent="상태를 불러오지 못했습니다"; }
 }
-function clock(){ document.getElementById("clock").textContent=new Date().toLocaleString("ko-KR",{hour12:false}); }
+let nextAt = null;
+function clock(){
+  const n = new Date();
+  const t = n.toLocaleTimeString("ko-KR",{hour12:false});
+  document.getElementById("clock").textContent = n.toLocaleDateString("ko-KR") + " " + t;
+  const c2 = document.getElementById("clock2"); if(c2) c2.textContent = t;
+  const cd = document.getElementById("cd");
+  if(cd && nextAt){
+    const d = Math.max(0, Math.floor((nextAt - n.getTime())/1000));
+    const m = String(Math.floor(d/60)).padStart(2,"0"), sec = String(d%60).padStart(2,"0");
+    cd.textContent = "다음 동기화 " + m + ":" + sec;
+  }
+}
 document.getElementById("demo").onclick=()=>{DEMO=!DEMO;tick();};
 init(); tick(); clock(); setInterval(tick,30000); setInterval(clock,1000);
 </script>
