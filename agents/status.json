@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06 15:54:09",
+ "generated": "2026-12-06 16:04:35",
  "agents": [
   {
    "id": "main",
@@ -9,8 +9,8 @@
    "role": "총괄·알림·기억",
    "state": "idle",
    "task": "대기 중",
-   "last": "15:38",
-   "next": "12-06 16:08"
+   "last": null,
+   "next": null
   },
   {
    "id": "yeokmu",
@@ -20,8 +20,8 @@
    "role": "역무 절차·민원",
    "state": "idle",
    "task": "대기 중",
-   "last": "14:30",
-   "next": "12-07 05:30"
+   "last": null,
+   "next": null
   },
   {
    "id": "teotbat",
@@ -57,5 +57,5 @@
    "next": null
   }
  ],
- "jobs_total": 14
+ "jobs_total": 0
 }
