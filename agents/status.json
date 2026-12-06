@@ -1,0 +1,61 @@
+{
+ "generated": "2026-12-06 14:41:42",
+ "agents": [
+  {
+   "id": "main",
+   "name": "비서실장",
+   "emoji": "🐶",
+   "color": "#2b7de9",
+   "role": "총괄·알림·기억",
+   "state": "working",
+   "task": "heartbeat-main",
+   "last": "14:38",
+   "next": "12-06 15:08"
+  },
+  {
+   "id": "yeokmu",
+   "name": "역무",
+   "emoji": "🚉",
+   "color": "#e07b39",
+   "role": "역무 절차·민원",
+   "state": "idle",
+   "task": "대기 중",
+   "last": "14:30",
+   "next": "12-07 05:30"
+  },
+  {
+   "id": "teotbat",
+   "name": "텃밭",
+   "emoji": "🌱",
+   "color": "#3aa76d",
+   "role": "재배일지·작물",
+   "state": "idle",
+   "task": "대기 중",
+   "last": null,
+   "next": null
+  },
+  {
+   "id": "salim",
+   "name": "살림",
+   "emoji": "🏠",
+   "color": "#8e6bd1",
+   "role": "가계·일상",
+   "state": "idle",
+   "task": "대기 중",
+   "last": null,
+   "next": null
+  },
+  {
+   "id": "chulpan",
+   "name": "출판",
+   "emoji": "📄",
+   "color": "#c0453f",
+   "role": "PDF·감열·포스터",
+   "state": "idle",
+   "task": "대기 중",
+   "last": null,
+   "next": null
+  }
+ ],
+ "jobs_total": 14
+}

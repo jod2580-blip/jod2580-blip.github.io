@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두리 사무실 — 에이전트 현황</title>
+<style>
+:root{--bg:#101826;--floor:#16233a;--desk:#24344f;--ink:#e8eef7;--muted:#8fa3bd}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b2a44,#0b1220 70%);color:var(--ink);
+ font-family:"Noto Sans KR",-apple-system,system-ui,sans-serif}
+header{padding:18px 20px 6px;text-align:center}
+h1{font-size:19px;margin:0 0 4px}
+.sub{font-size:12px;color:var(--muted)}
+.office{position:relative;max-width:960px;margin:8px auto 40px;padding:22px 14px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;position:relative;z-index:2}
+.desk{background:linear-gradient(180deg,#1c2b45,#16233a);border:1px solid #24344f;border-radius:14px;
+ padding:12px 12px 10px;position:relative;min-height:186px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.desk.working{border-color:#2b7de9;box-shadow:0 0 0 1px #2b7de955,0 8px 24px rgba(43,125,233,.25)}
+.desk.error{border-color:#c0453f;box-shadow:0 0 0 1px #c0453f55}
+.who{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#4a5b74}
+.working .dot{background:#38d07a;box-shadow:0 0 8px #38d07a}
+.error .dot{background:#e5484d;box-shadow:0 0 8px #e5484d}
+.role{font-size:11px;color:var(--muted);margin:2px 0 6px}
+.bubble{background:#0e1725;border:1px solid #26374f;border-radius:10px;padding:7px 9px;font-size:11.5px;
+ line-height:1.45;min-height:52px;color:#cfe0f5}
+.bubble b{color:#fff}
+.meta{font-size:10.5px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between}
+.avatar{position:relative;width:56px;height:56px;margin:6px auto 2px}
+.head{position:absolute;left:14px;top:2px;width:28px;height:28px;border-radius:50%;background:#f2d6be;
+ border:2px solid #0b1220}
+.body{position:absolute;left:9px;top:30px;width:38px;height:24px;border-radius:12px 12px 6px 6px;border:2px solid #0b1220}
+.emoji{position:absolute;right:-2px;bottom:0;font-size:16px}
+.working .avatar{animation:bob .9s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.typing{display:inline-block;margin-left:4px}
+.typing i{display:inline-block;width:4px;height:4px;border-radius:50%;background:#7fb2ff;margin-left:2px;
+ animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+footer{text-align:center;font-size:11px;color:var(--muted);padding-bottom:24px}
+.legend{display:flex;gap:14px;justify-content:center;font-size:11px;color:var(--muted);margin:4px 0 12px}
+.legend span{display:flex;align-items:center;gap:5px}
+</style></head>
+<body>
+<header>
+  <h1>🏢 두리 사무실</h1>
+  <div class="sub">에이전트 5명의 실시간 업무 현황 · <span id="gen">불러오는 중…</span></div>
+  <div class="legend"><span><i class="dot"></i>대기</span><span><i class="dot" style="background:#38d07a"></i>작업중</span><span><i class="dot" style="background:#e5484d"></i>오류</span></div>
+</header>
+<main class="office"><div class="grid" id="grid"></div></main>
+<footer>© 두리 · 30초마다 자동 갱신</footer>
+<script>
+const grid = document.getElementById("grid");
+function card(a){
+  const state = a.state || "idle";
+  const statusTxt = state === "working" ? "작업 중" : state === "error" ? "오류" : "대기";
+  const typing = state === "working" ? '<span class="typing"><i></i><i></i><i></i></span>' : "";
+  return `<div class="desk ${state}">
+    <div class="who"><span class="dot"></span>${a.emoji||"🤖"} ${a.name} <span style="font-size:10.5px;color:#8fa3bd">${statusTxt}</span>${typing}</div>
+    <div class="role">${a.role||""}</div>
+    <div class="avatar">
+      <div class="head"></div>
+      <div class="body" style="background:${a.color||"#2b7de9"}"></div>
+      <div class="emoji">${a.emoji||""}</div>
+    </div>
+    <div class="bubble"><b>${state==="working"?"진행":"최근"}</b> ${a.task||"대기 중"}</div>
+    <div class="meta"><span>최근 ${a.last||"-"}</span><span>다음 ${a.next||"-"}</span></div>
+  </div>`;
+}
+async function tick(){
+  try{
+    const r = await fetch("status.json?ts="+Date.now(),{cache:"no-store"});
+    const d = await r.json();
+    grid.innerHTML = (d.agents||[]).map(card).join("");
+    document.getElementById("gen").textContent = "갱신 " + (d.generated||"-") + " · 예약 " + (d.jobs_total||0) + "건";
+  }catch(e){
+    document.getElementById("gen").textContent = "상태 파일을 불러오지 못했습니다";
+  }
+}
+tick(); setInterval(tick, 30000);
+</script>
+</body></html>
