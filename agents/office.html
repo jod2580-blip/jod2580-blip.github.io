@@ -6,150 +6,111 @@
 <style>
 :root{--ink:#1b2a3a;--muted:#6b7c90}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:#dfe7f0;color:var(--ink);
- font-family:"Noto Sans KR",-apple-system,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100dvh}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;
- padding:14px clamp(12px,3vw,28px) 6px;flex-wrap:wrap}
-h1{font-size:clamp(16px,1.8vw,20px);margin:0}
-.sub{font-size:12px;color:var(--muted)}
-.chips{display:flex;gap:8px}
-.chip{background:#fff;border:1px solid #dbe4ee;border-radius:999px;padding:5px 11px;font-size:12px;color:#41536a}
-.chip b{font-size:13px}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:0 8px 4px;overflow:hidden}
-.scene{position:relative;width:100%;max-width:1280px}
-svg{width:100%;height:auto;display:block;border-radius:16px;background:#f4f7fb;
- box-shadow:0 16px 40px rgba(20,40,70,.12)}
+body{margin:0;background:#e7edf5;color:var(--ink);font-family:"Noto Sans KR",-apple-system,system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px clamp(12px,3vw,26px) 4px;flex-wrap:wrap}
+h1{font-size:17px;margin:0}
+.sub{font-size:11.5px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:#fff;border:1px solid #dbe4ee;border-radius:999px;padding:4px 10px;font-size:11.5px;color:#41536a}
+.chip b{font-size:12.5px}
+main{padding:4px 10px 0}
+.scene{position:relative;max-width:1180px;margin:0 auto}
+svg{width:100%;height:auto;display:block;border-radius:14px;background:#f6f9fd;box-shadow:0 12px 30px rgba(20,40,70,.10)}
 .bubbles{position:absolute;inset:0;pointer-events:none}
-.b{position:absolute;transform:translate(-50%,-100%);width:190px;background:#fff;border:1px solid #dbe4ee;
- border-radius:12px;padding:8px 10px;box-shadow:0 8px 20px rgba(20,40,70,.12);font-size:12px;line-height:1.35}
-.b:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(45deg);
- width:10px;height:10px;background:#fff;border-right:1px solid #dbe4ee;border-bottom:1px solid #dbe4ee}
-.b .n{font-weight:800;font-size:12.5px}
-.b .s{font-size:10.5px;color:#8296ad;margin-left:4px}
-.b .t{margin-top:2px;color:#31465e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.b.work{border-color:#b7e6cf;box-shadow:0 8px 20px rgba(18,160,92,.16)}
-.b.err{border-color:#f0c2c2}
-.b.idle{opacity:.92}
-footer{text-align:center;font-size:11px;color:#94a5ba;padding:6px 0 12px}
-@media (max-width:900px){
-  .b{width:126px;font-size:10.5px;padding:6px 8px}
-  .b .n{font-size:11px}.b .s{font-size:9.5px}
-}
-@media (max-width:620px){
-  main{overflow-x:auto}
-  .scene{min-width:900px}
-  .b{width:140px}
-}
-.typing{animation:typing 1.1s infinite}
-@keyframes typing{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.b{position:absolute;transform:translate(-50%,-100%);max-width:150px;background:#fff;border:1px solid #dbe4ee;
+ border-radius:9px;padding:5px 7px;box-shadow:0 6px 14px rgba(20,40,70,.10);font-size:10.5px;line-height:1.3}
+.b:after{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%) rotate(45deg);
+ width:7px;height:7px;background:#fff;border-right:1px solid #dbe4ee;border-bottom:1px solid #dbe4ee}
+.b .n{font-weight:800;font-size:10.5px}
+.b .s{font-size:9px;color:#8296ad;margin-left:3px}
+.b .t{margin-top:1px;color:#31465e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b.work{border-color:#b7e6cf}.b.err{border-color:#f0c2c2}
+footer{text-align:center;font-size:10.5px;color:#94a5ba;padding:6px 0 10px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.work-anim{animation:bob .9s ease-in-out infinite}
+@media (max-width:760px){.b{max-width:104px;font-size:9.5px}}
 </style></head>
 <body>
 <header>
   <div><h1>두리 사무실</h1><div class="sub" id="gen">불러오는 중…</div></div>
   <div class="chips" id="chips"></div>
 </header>
-
-<main>
-<div class="scene">
-<svg viewBox="0 0 1280 620" role="img" aria-label="사무실 평면도">
-  <!-- 벽 -->
-  <rect x="0" y="0" width="1280" height="470" fill="#f7fafd"/>
-  <rect x="0" y="470" width="1280" height="150" fill="#e8e2d6"/>
+<main><div class="scene">
+<svg viewBox="0 0 1180 420" aria-label="사무실">
+  <rect x="0" y="0" width="1180" height="320" fill="#f8fbff"/>
+  <rect x="0" y="320" width="1180" height="100" fill="#e9e3d7"/>
+  <line x1="0" y1="320" x2="1180" y2="320" stroke="#d8cfbe" stroke-width="2"/>
   <!-- 창문 -->
-  <g opacity=".9">
-   <rect x="60" y="70" width="180" height="120" rx="8" fill="#dcecff" stroke="#c6d8ec"/>
-   <line x1="150" y1="70" x2="150" y2="190" stroke="#c6d8ec"/>
-   <line x1="60" y1="130" x2="240" y2="130" stroke="#c6d8ec"/>
-   <rect x="1040" y="70" width="180" height="120" rx="8" fill="#dcecff" stroke="#c6d8ec"/>
-   <line x1="1130" y1="70" x2="1130" y2="190" stroke="#c6d8ec"/>
-   <line x1="1040" y1="130" x2="1220" y2="130" stroke="#c6d8ec"/>
+  <g opacity=".95">
+    <rect x="40" y="40" width="120" height="80" rx="6" fill="#dfeeff" stroke="#c9dcef"/>
+    <line x1="100" y1="40" x2="100" y2="120" stroke="#c9dcef"/>
+    <rect x="1020" y="40" width="120" height="80" rx="6" fill="#dfeeff" stroke="#c9dcef"/>
+    <line x1="1080" y1="40" x2="1080" y2="120" stroke="#c9dcef"/>
   </g>
-  <!-- 벽시계 -->
-  <circle cx="640" cy="96" r="26" fill="#fff" stroke="#c9d6e4"/><line x1="640" y1="96" x2="640" y2="82" stroke="#7c8fa6" stroke-width="2"/><line x1="640" y1="96" x2="650" y2="100" stroke="#7c8fa6" stroke-width="2"/>
-  <!-- 바닥 라인 -->
-  <line x1="0" y1="470" x2="1280" y2="470" stroke="#d8cfbe" stroke-width="3"/>
-  <!-- 화분 -->
-  <g opacity=".9"><rect x="1210" y="410" width="34" height="52" rx="6" fill="#cf9f78"/>
-    <path d="M1227 412 C1210 392 1206 372 1222 356 C1232 372 1234 394 1227 412Z" fill="#7fbf94"/>
-    <path d="M1227 412 C1244 394 1250 374 1236 358 C1226 374 1224 396 1227 412Z" fill="#69b083"/></g>
-
-  <!-- 5 데스크: x = 150,400,650,900,1140 -->
+  <circle cx="590" cy="62" r="16" fill="#fff" stroke="#cddaea"/>
+  <line x1="590" y1="62" x2="590" y2="52" stroke="#8b9cb0" stroke-width="1.6"/>
+  <line x1="590" y1="62" x2="596" y2="65" stroke="#8b9cb0" stroke-width="1.6"/>
   <g id="seats"></g>
+  <!-- 화분 -->
+  <g><rect x="1120" y="268" width="22" height="34" rx="4" fill="#cf9f78"/>
+  <path d="M1131 270 C1120 256 1117 242 1128 232 C1135 243 1136 258 1131 270Z" fill="#7fbf94"/>
+  <path d="M1131 270 C1142 257 1146 243 1137 233 C1130 244 1129 259 1131 270Z" fill="#69b083"/></g>
 </svg>
 <div class="bubbles" id="bubbles"></div>
-</div>
-</main>
+</div></main>
 <footer>30초마다 자동 갱신 · <span id="clock"></span></footer>
 
 <script>
-const X=[150,400,650,900,1140];
-const AG=[["비서실장","🐶"],["역무","🚉"],["텃밭","🌱"],["살림","🏠"],["출판","📄"]];
+const X=[130,355,580,805,1030];
+const AG=[["비서실장","🐶","#2b7de9"],["역무","🚉","#e07b39"],["텃밭","🌱","#3aa76d"],["살림","🏠","#8e6bd1"],["출판","📄","#c0453f"]];
 const seats=document.getElementById("seats"), bubbles=document.getElementById("bubbles"), chips=document.getElementById("chips");
 const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
-function seatSVG(i,cx){
-  const gid="g"+i;
-  return `
-  <g id="${gid}">
-    <!-- 의자 -->
-    <rect x="${cx-34}" y="446" width="68" height="12" rx="6" fill="#8fa3bd"/>
-    <rect x="${cx+24}" y="392" width="10" height="56" rx="5" fill="#8fa3bd"/>
-    <!-- 책상 -->
-    <rect x="${cx-92}" y="420" width="184" height="14" rx="4" fill="#cf9f78"/>
-    <rect x="${cx-86}" y="434" width="12" height="52" fill="#b98a63"/>
-    <rect x="${cx+74}" y="434" width="12" height="52" fill="#b98a63"/>
-    <!-- 모니터 -->
-    <rect x="${cx-46}" y="360" width="92" height="58" rx="6" fill="#25384f"/>
-    <rect id="scr${i}" x="${cx-40}" y="366" width="80" height="46" rx="4" fill="#3b5878"/>
-    <rect x="${cx-6}" y="418" width="12" height="6" fill="#8fa3bd"/>
-    <!-- 서류/컵 -->
-    <rect x="${cx-78}" y="404" width="30" height="16" rx="2" fill="#e8eef7"/>
-    <rect x="${cx+58}" y="398" width="14" height="22" rx="3" fill="#d9e6f5"/>
-    <!-- 사람 -->
-    <circle id="head${i}" cx="${cx}" cy="322" r="21" fill="#f2d6be" stroke="#d9b795" stroke-width="2"/>
-    <path id="body${i}" d="M${cx-28} 392 C${cx-28} 352, ${cx+28} 352, ${cx+28} 392 Z" fill="#2b7de9"/>
-    <path id="arm${i}" d="M${cx-26} 366 L${cx-52} 396" stroke="#f2d6be" stroke-width="9" stroke-linecap="round"/>
-    <path id="arm2${i}" d="M${cx+26} 366 L${cx+52} 396" stroke="#f2d6be" stroke-width="9" stroke-linecap="round"/>
-    <!-- 이름표 -->
-    <rect x="${cx-56}" y="478" width="112" height="22" rx="11" fill="#ffffff" stroke="#dbe4ee"/>
-    <text x="${cx}" y="493" text-anchor="middle" font-size="12" font-weight="700" fill="#41536a">${AG[i][1]} ${AG[i][0]}</text>
+function seat(i,cx){
+  return `<g id="g${i}">
+    <rect x="${cx-26}" y="300" width="52" height="8" rx="4" fill="#93a6bd"/>
+    <rect x="${cx+16}" y="270" width="7" height="34" rx="3" fill="#93a6bd"/>
+    <rect x="${cx-70}" y="286" width="140" height="9" rx="3" fill="#cf9f78"/>
+    <rect x="${cx-64}" y="295" width="8" height="34" fill="#b98a63"/>
+    <rect x="${cx+56}" y="295" width="8" height="34" fill="#b98a63"/>
+    <rect x="${cx-32}" y="258" width="64" height="28" rx="4" fill="#25384f"/>
+    <rect id="scr${i}" x="${cx-28}" y="262" width="56" height="20" rx="2" fill="#3b5878"/>
+    <rect x="${cx-58}" y="278" width="20" height="9" rx="2" fill="#e8eef7"/>
+    <rect x="${cx+44}" y="274" width="10" height="13" rx="2" fill="#d9e6f5"/>
+    <text id="ch${i}" x="${cx}" y="276" text-anchor="middle" font-size="26" class="">${AG[i][1]}</text>
+    <circle id="dot${i}" cx="${cx-6}" cy="306" r="3.2" fill="#9fb0c6"/>
+    <text x="${cx+2}" y="309" font-size="9" fill="#5b6b7c">${AG[i][0]}</text>
   </g>`;
 }
-
 function init(){
-  seats.innerHTML = X.map((x,i)=>seatSVG(i,x)).join("");
-  bubbles.innerHTML = X.map((x,i)=>{
-    const left=(x/1280*100).toFixed(3);
-    return `<div class="b idle" id="bub${i}" style="left:${left}%;top:44%"><div class="n">${AG[i][0]}</div><div class="t">대기 중</div></div>`;
+  seats.innerHTML=X.map((x,i)=>seat(i,x)).join("");
+  bubbles.innerHTML=X.map((x,i)=>{
+    const left=(x/1180*100).toFixed(3);
+    return `<div class="b" id="bub${i}" style="left:${left}%;top:57%"><div class="n">${AG[i][0]}</div><div class="t">대기 중</div></div>`;
   }).join("");
 }
-
 function render(d){
   const list=d.agents||[];
   list.forEach((a,i)=>{
     const st=a.state||"idle";
     const b=document.getElementById("bub"+i); if(!b) return;
-    b.className="b "+(st==="working"?"work":st==="error"?"err":"idle");
+    b.className="b "+(st==="working"?"work":st==="error"?"err":"");
     b.innerHTML=`<div class="n">${esc(a.name)}<span class="s">${st==="working"?"작업중":st==="error"?"오류":"대기"}</span></div>
       <div class="t">${esc(a.task||"대기 중")}</div>`;
-    const head=document.getElementById("head"+i), body=document.getElementById("body"+i);
-    if(body && a.color) body.setAttribute("fill", a.color);
     const scr=document.getElementById("scr"+i);
-    if(scr) scr.setAttribute("fill", st==="working"?"#63e0a0":st==="error"?"#f08a8a":"#3b5878");
-    const arm=document.getElementById("arm"+i), arm2=document.getElementById("arm2"+i);
-    [arm,arm2].forEach(el=>{ if(!el) return; el.classList.toggle("typing", st==="working"); });
+    if(scr) scr.setAttribute("fill", st==="working"?"#5fdc9e":st==="error"?"#f08a8a":"#3b5878");
+    const ch=document.getElementById("ch"+i);
+    if(ch) ch.classList.toggle("work-anim", st==="working");
+    const dot=document.getElementById("dot"+i);
+    if(dot) dot.setAttribute("fill", st==="working"?"#12a05c":st==="error"?"#d64545":"#9fb0c6");
   });
   const w=list.filter(a=>a.state==="working").length, e=list.filter(a=>a.state==="error").length;
-  chips.innerHTML=`<div class="chip">작업중 <b>${w}</b></div><div class="chip">대기 <b>${list.length-w-e}</b></div><div class="chip">오류 <b>${e}</b></div>`;
+  chips.innerHTML=`<div class="chip">출근 <b>${list.length}</b>명</div><div class="chip">작업중 <b>${w}</b></div><div class="chip">대기 <b>${list.length-w-e}</b></div><div class="chip">오류 <b>${e}</b></div><div class="chip">급여 <b>0</b>원</div>`;
   document.getElementById("gen").textContent="갱신 "+(d.generated||"-")+" · 예약 "+(d.jobs_total||0)+"건";
 }
-
 async function tick(){
-  try{
-    const r=await fetch("status.json?ts="+Date.now(),{cache:"no-store"});
-    render(await r.json());
-  }catch(e){ document.getElementById("gen").textContent="상태를 불러오지 못했습니다"; }
+  try{ const r=await fetch("status.json?ts="+Date.now(),{cache:"no-store"}); render(await r.json()); }
+  catch(e){ document.getElementById("gen").textContent="상태를 불러오지 못했습니다"; }
 }
 function clock(){ document.getElementById("clock").textContent=new Date().toLocaleString("ko-KR",{hour12:false}); }
 init(); tick(); clock(); setInterval(tick,30000); setInterval(clock,1000);
