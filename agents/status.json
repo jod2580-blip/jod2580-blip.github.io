@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06 14:41:42",
+ "generated": "2026-12-06 15:54:09",
  "agents": [
   {
    "id": "main",
@@ -7,10 +7,10 @@
    "emoji": "🐶",
    "color": "#2b7de9",
    "role": "총괄·알림·기억",
-   "state": "working",
-   "task": "heartbeat-main",
-   "last": "14:38",
-   "next": "12-06 15:08"
+   "state": "idle",
+   "task": "대기 중",
+   "last": "15:38",
+   "next": "12-06 16:08"
   },
   {
    "id": "yeokmu",
