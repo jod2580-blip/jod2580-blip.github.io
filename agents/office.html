@@ -45,7 +45,8 @@ footer{text-align:center;font-size:10.5px;color:#94a5ba;padding:6px 0 10px}
 
 @keyframes borderPulse{0%,100%{box-shadow:0 6px 14px rgba(20,40,70,.10)}50%{box-shadow:0 0 0 3px rgba(18,160,92,.18),0 8px 18px rgba(18,160,92,.18)}}
 .b.work{animation:borderPulse 1.6s infinite}
-@media (max-width:760px){.b{max-width:104px;font-size:9.5px}}
+@media (max-width:900px){.b{max-width:110px;font-size:9.5px}}
+@media (max-width:640px){.b{max-width:92px;font-size:8.5px;padding:4px 6px}.b .n{font-size:9px}}
 </style></head>
 <body>
 <header>
@@ -101,7 +102,8 @@ function init(){
   bubbles.innerHTML=X.map((x,i)=>{
     const left=(x/1180*100).toFixed(3);
     const tf = i===0 ? "translate(-18%,-100%)" : i===4 ? "translate(-82%,-100%)" : "translate(-50%,-100%)";
-    return `<div class="b" id="bub${i}" style="left:${left}%;top:57%;transform:${tf}"><div class="n">${AG[i][0]}</div><div class="t">대기 중</div></div>`;
+    const top = (i % 2 === 1) ? 44 : 57;
+    return `<div class="b" id="bub${i}" style="left:${left}%;top:${top}%;transform:${tf}"><div class="n">${AG[i][0]}</div><div class="t">대기 중</div></div>`;
   }).join("");
 }
 let DEMO=false;
