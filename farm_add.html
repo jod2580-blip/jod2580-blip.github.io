@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영농일지 기록 추가</title>
+<style>
+:root{--bg:#0f1720;--card:#1b2530;--fg:#e6edf3;--muted:#8b9aa8;--acc:#48bb78}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6f8;--card:#fff;--fg:#1c2733;--muted:#67757f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",Roboto,sans-serif;line-height:1.5}
+header{max-width:640px;margin:0 auto;padding:16px 16px 4px}
+h1{margin:0;font-size:19px}
+.sub{margin:4px 0 0;color:var(--muted);font-size:12px}
+main{max-width:640px;margin:0 auto;padding:8px 16px 40px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:14px 0 5px;font-weight:600}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(139,154,168,.35);
+background:var(--card);color:var(--fg);font-size:15px;font-family:inherit}
+textarea{min-height:88px;resize:vertical}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;
+background:var(--acc);color:#08130c}
+button.ghost{background:var(--card);color:var(--fg);border:1px solid rgba(139,154,168,.35);margin-top:10px}
+.preview{margin-top:16px;background:var(--card);border-radius:12px;padding:12px;font-size:13px;color:var(--muted);white-space:pre-wrap;word-break:break-all}
+.tip{margin-top:14px;font-size:12px;color:var(--muted)}
+</style></head>
+<body>
+<header>
+  <h1>영농일지 기록</h1>
+  <p class="sub">작성 후 텔레그램으로 보내면 자동 기록됩니다 · 600평 포도</p>
+</header>
+<main>
+  <label>날짜</label>
+  <input id="d" type="date">
+
+  <div class="row">
+    <div>
+      <label>작물</label>
+      <select id="crop">
+        <option>골드스위트</option>
+        <option>샤인머스캣</option>
+        <option>공통</option>
+      </select>
+    </div>
+    <div>
+      <label>태그</label>
+      <select id="tag">
+        <option>관찰</option><option>작업</option><option>전정</option><option>유인</option>
+        <option>적과</option><option>GA</option><option>봉지</option><option>방제</option>
+        <option>병해충</option><option>수확</option><option>비용</option><option>토양</option>
+        <option>장비</option><option>기상</option><option>계획</option>
+      </select>
+    </div>
+  </div>
+
+  <label>내용</label>
+  <textarea id="note" placeholder="예: 골드 3번줄 전정 완료, 가지마름 2주 확인"></textarea>
+
+  <div class="row">
+    <div>
+      <label>수확량 (선택)</label>
+      <input id="harv" placeholder="예: 12kg / 24송이">
+    </div>
+    <div>
+      <label>비용 (선택)</label>
+      <input id="cost" placeholder="예: 비료 45,000원">
+    </div>
+  </div>
+
+  <label>당도 Brix (선택)</label>
+  <input id="brix" placeholder="예: 18.5">
+
+  <button onclick="send()">텔레그램으로 보내기</button>
+  <button class="ghost" onclick="copyIt()">문구 복사</button>
+
+  <div class="preview" id="pv">위 내용을 입력하면 전송 문구가 여기에 표시됩니다.</div>
+  <p class="tip">전송 후 채팅창에서 <b>보내기</b>를 한 번 더 누르세요. 사진은 텔레그램에서 이어서 보내면 같은 기록에 붙습니다.</p>
+</main>
+<script>
+var BOT="no3_line_bot";
+function fmt(){
+  var d=document.getElementById('d').value||'';
+  var crop=document.getElementById('crop').value;
+  var tag=document.getElementById('tag').value;
+  var note=document.getElementById('note').value.trim();
+  var harv=document.getElementById('harv').value.trim();
+  var cost=document.getElementById('cost').value.trim();
+  var brix=document.getElementById('brix').value.trim();
+  var s="[영농일지]";
+  if(d) s+=" "+d;
+  s+="\n작기: 2027-포도";
+  s+="\n작물: "+crop;
+  s+="\n태그: "+tag;
+  if(note) s+="\n내용: "+note;
+  if(harv) s+="\n수확: "+harv;
+  if(cost) s+="\n비용: "+cost;
+  if(brix) s+="\n당도: "+brix;
+  return s;
+}
+document.querySelectorAll('input,select,textarea').forEach(function(el){
+  el.addEventListener('input',function(){document.getElementById('pv').textContent=fmt();});
+  el.addEventListener('change',function(){document.getElementById('pv').textContent=fmt();});
+});
+window.addEventListener('load',function(){
+  var t=new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset());
+  document.getElementById('d').value=t.toISOString().slice(0,10);
+  document.getElementById('pv').textContent=fmt();
+});
+function send(){ location.href="https://t.me/"+BOT+"?text="+encodeURIComponent(fmt()); }
+function copyIt(){
+  var t=fmt();
+  navigator.clipboard.writeText(t).then(function(){alert('복사했습니다. 텔레그램에 붙여넣으세요.');},
+    function(){document.getElementById('pv').textContent=t;});
+}
+</script>
+</body></html>
